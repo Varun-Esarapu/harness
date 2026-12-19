@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adaptive-FREEHAND</title>
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #3b5bdb;
+      --badge-bg: #eef2ff;
+      --badge-text: #3730a3;
+      --btn-dark: #1e293b;
+      --btn-gold: #f5b700;
+      --pass: #166534;
+      --pass-bg: #dcfce7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 48px 20px 72px;
+    }
+    .container { max-width: 900px; margin: 0 auto; }
+    .hero { text-align: center; margin-bottom: 40px; }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      border: 1px solid #c7d2fe;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    h1 { font-size: 44px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 14px; }
+    .subtitle { font-size: 18px; color: var(--muted); max-width: 680px; margin: 0 auto 12px; }
+    .author { font-size: 15px; color: var(--muted); margin-bottom: 24px; }
+    .author strong { color: var(--text); }
+    .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 20px; border-radius: 10px;
+      text-decoration: none; font-weight: 600; font-size: 14px;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.92; }
+    .btn-dark { background: var(--btn-dark); color: #fff; }
+    .btn-blue { background: var(--accent); color: #fff; }
+    .btn-gold { background: var(--btn-gold); color: #1e293b; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    h2 { font-size: 22px; margin-bottom: 14px; }
+    p { color: var(--muted); margin-bottom: 12px; }
+    p:last-child { margin-bottom: 0; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: #f8fafc; font-weight: 700; color: var(--text); }
+    td code, p code {
+      background: #f1f5f9; padding: 2px 6px; border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px;
+    }
+    pre {
+      background: #0f172a; color: #e2e8f0;
+      padding: 18px 20px; border-radius: 12px;
+      overflow-x: auto; font-size: 13px; line-height: 1.5;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .pill {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      background: var(--pass-bg); color: var(--pass);
+      font-size: 12px; font-weight: 700;
+    }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 28px; }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="badge">FREEHAND (arXiv:2612.02442) Extension</div>
+      <h1>&#9889; Adaptive-FREEHAND</h1>
+      <p class="subtitle">
+        A minimalist, <strong>cache-aware, capability-adaptive</strong> Python agent harness
+        addressing the practical gaps of Microsoft's FREEHAND paper.
+      </p>
+      <p class="author">Built by <strong>Varun Esarapu</strong></p>
+      <div class="buttons">
+        <a class="btn btn-dark" href="https://arxiv.org/abs/2612.02442" target="_blank" rel="noopener">&#128196; Original Paper</a>
+        <a class="btn btn-blue" href="https://github.com/Varun-Esarapu/harness" target="_blank" rel="noopener">&#128187; GitHub Code</a>
+        <a class="btn btn-gold" href="https://huggingface.co/papers/2612.02442" target="_blank" rel="noopener">&#129303; HF Papers Discussion</a>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>&#128214; Overview</h2>
+      <p>
+        Microsoft's <strong>FREEHAND</strong> (arXiv:2612.02442v2) shows that frontier reasoning models
+        outperform heavy harnesses when given just a ~200-word prompt, a single <code>bash(command, timeout_s?)</code>
+        tool, an editable <code>transcript.json</code>, and a one-line resource meter.
+      </p>
+      <p>
+        <strong>Adaptive-FREEHAND</strong> is an independent open-source prototype that keeps that minimalist
+        core while solving its key production bottlenecks: the <em>Crutch-to-Cage Cliff</em> on smaller models,
+        prompt-cache invalidation, brittle raw JSON edits, sub-agent isolation, and real-world API failures.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>&#128295; Paper Gaps &amp; Engineering Fixes</h2>
+      <table>
+        <thead>
+          <tr><th>Paper Gap</th><th>Adaptive-FREEHAND Solution</th><th>Module</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Crutch-to-Cage Cliff</strong></td>
+            <td>Tier profiles (<code>frontier</code> / <code>mid</code> / <code>fast</code>) + live escalation after 3 consecutive errors</td>
+            <td><code>adaptive.py</code></td>
+          </tr>
+          <tr>
+            <td><strong>Prompt-Cache Thrashing</strong></td>
+            <td>Tracks <code>cached_tokens</code>, records prefix watermark, warns/blocks pruning inside cached prefix</td>
+            <td><code>memory.py</code></td>
+          </tr>
+          <tr>
+            <td><strong>Brittle Raw JSON Edits</strong></td>
+            <td>Atomic <code>memctl</code> CLI (<code>stats</code>, <code>prune</code>, <code>attach-img --ttl</code>) + malformed-JSON rollback</td>
+            <td><code>memctl.py</code></td>
+          </tr>
+          <tr>
+            <td><strong>Single-Loop Bottleneck</strong></td>
+            <td>Budget-metered <code>fork_agent()</code> spawning isolated child workers with own budget &amp; transcript</td>
+            <td><code>fork.py</code></td>
+          </tr>
+          <tr>
+            <td><strong>API Fragility</strong></td>
+            <td>Handles <code>tool_use_failed</code> (<code>exec</code> &rarr; <code>bash</code>), HTTP <code>429</code> backoff, and <code>413</code> auto-compaction</td>
+            <td><code>loop.py</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>&#127959;&#65039; Architecture</h2>
+      <pre>┌───────────────────────────────────────────────────────────────────┐
+│                   Adaptive-FREEHAND Loop                          │
+├───────────────────────────────────────────────────────────────────┤
+│  System Prompt (~200 words) + optional memctl hint (mid/fast)     │
+│  Single Tool: bash(command, timeout_s?)                           │
+│  Memory: transcript.json + cache_state.json + TTL auto-expiry     │
+│  Helper CLI: memctl stats | prune --turns A:B | attach-img --ttl  │
+│  Meter: [harness] turn | ctx | cache% | in/out | $ | min elapsed  │
+│  Isolation: fork_agent() -> .freehand/forks/&lt;worker_id&gt;/          │
+└───────────────────────────────────────────────────────────────────┘</pre>
+    </section>
+
+    <section class="card">
+      <h2>&#128202; Live Groq 4-Task Benchmark (<code>openai/gpt-oss-20b</code>)</h2>
+      <p>Both modes passed <strong>8/8 runs</strong> across 4 repository tasks for <strong>$0.00201</strong> total.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Task</th><th>Mode</th><th>Pass</th>
+            <th class="num">Turns</th><th class="num">Input Tok</th>
+            <th class="num">Cache %</th><th class="num">Cost ($)</th><th class="num">Time (s)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>list_src</code></td><td>vanilla</td><td><span class="pill">True</span></td><td class="num">2</td><td class="num">1190</td><td class="num">0.0%</td><td class="num">0.00023</td><td class="num">10.4</td></tr>
+          <tr><td><code>list_src</code></td><td>adaptive</td><td><span class="pill">True</span></td><td class="num">2</td><td class="num">1092</td><td class="num"><strong>46.9%</strong></td><td class="num"><strong>0.00015</strong></td><td class="num"><strong>1.6</strong></td></tr>
+          <tr><td><code>count_tests</code></td><td>vanilla</td><td><span class="pill">True</span></td><td class="num">3</td><td class="num">4136</td><td class="num">37.1%</td><td class="num">0.00033</td><td class="num">1.9</td></tr>
+          <tr><td><code>count_tests</code></td><td>adaptive</td><td><span class="pill">True</span></td><td class="num">5</td><td class="num">7852</td><td class="num">9.8%</td><td class="num">0.00065</td><td class="num">32.2</td></tr>
+          <tr><td><code>find_class</code></td><td>vanilla</td><td><span class="pill">True</span></td><td class="num">2</td><td class="num">1366</td><td class="num">0.0%</td><td class="num">0.00013</td><td class="num">7.0</td></tr>
+          <tr><td><code>find_class</code></td><td>adaptive</td><td><span class="pill">True</span></td><td class="num">2</td><td class="num">1444</td><td class="num"><strong>17.7%</strong></td><td class="num">0.00013</td><td class="num">9.5</td></tr>
+          <tr><td><code>check_config</code></td><td>vanilla</td><td><span class="pill">True</span></td><td class="num">3</td><td class="num">2490</td><td class="num">0.0%</td><td class="num">0.00023</td><td class="num">21.6</td></tr>
+          <tr><td><code>check_config</code></td><td>adaptive</td><td><span class="pill">True</span></td><td class="num">2</td><td class="num"><strong>1565</strong></td><td class="num">0.0%</td><td class="num"><strong>0.00016</strong></td><td class="num"><strong>13.6</strong></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer>
+      Independent open-source prototype citing <a href="https://arxiv.org/abs/2612.02442" target="_blank" rel="noopener">Zeng et al. (2026), arXiv:2612.02442v2</a>.
+    </footer>
+  </div>
+</body>
+</html>
