@@ -69,12 +69,20 @@ python -m freehand.eval --model openai/gpt-oss-20b --max-turns 8 --max-cost 0.25
 
 ---
 
-## Live Groq Sample Run (`openai/gpt-oss-20b`)
+## Live Groq 4-Task Benchmark (`openai/gpt-oss-20b`)
 
 | task | mode | pass | turns | in_tok | cache% | cost($) | time(s) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| `list_src` | `vanilla` | True | 2 | 1190 | 0.0% | 0.00023 | 9.3 |
-| `list_src` | `adaptive` | True | 2 | 1092 | 0.0% | 0.00017 | 1.6 |
+| `list_src` | `vanilla` | True | 2 | 1190 | 0.0% | 0.00023 | 10.4 |
+| `list_src` | `adaptive` | True | 2 | 1092 | 46.9% | 0.00015 | 1.6 |
+| `count_tests` | `vanilla` | True | 3 | 4136 | 37.1% | 0.00033 | 1.9 |
+| `count_tests` | `adaptive` | True | 5 | 7852 | 9.8% | 0.00065 | 32.2 |
+| `find_class` | `vanilla` | True | 2 | 1366 | 0.0% | 0.00013 | 7.0 |
+| `find_class` | `adaptive` | True | 2 | 1444 | 17.7% | 0.00013 | 9.5 |
+| `check_config` | `vanilla` | True | 3 | 2490 | 0.0% | 0.00023 | 21.6 |
+| `check_config` | `adaptive` | True | 2 | 1565 | 0.0% | 0.00016 | 13.6 |
+
+All 4 tasks passed in both modes (`8/8`). Total cost across all 8 runs: **$0.00201**.
 
 ---
 
