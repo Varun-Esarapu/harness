@@ -106,3 +106,20 @@ Harness/
 ├── pyproject.toml
 └── README.md
 ```
+
+---
+
+## Citation
+
+This repository is an **independent open-source prototype** inspired by and extending:
+
+> Zezi Zeng, Yuke Zhao, Muzhao Tian, Yifan Yang, et al. (2026). **Freehand: The Bitter Lesson Comes to Agent Harnesses.** *arXiv:2612.02442v2*.
+
+```bibtex
+@article{zeng2026freehand,
+  title   = {Freehand: The Bitter Lesson Comes to Agent Harnesses},
+  author  = {Zeng, Zezi and Zhao, Yuke and Tian, Muzhao and Yang, Yifan and Dai, Qi and Liu, Bei and Qiu, Kai and Luo, Zhaoxin and Li, Ji and Fu, Rao and Castro, Carlos and Fu, Shengyu and Zhuang, Bohan and Zhu, Jihua and Luo, Chong},
+  journal = {arXiv preprint arXiv:2612.02442v2},
+  year    = {2026}
+}
+```
